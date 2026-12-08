@@ -1,0 +1,13 @@
+.solution-navigation{position:fixed;inset:50% 0 auto;z-index:40;display:block;height:0;max-width:none;margin:0;padding:0;border:0;background:transparent;pointer-events:none}
+.solution-navigation a{position:absolute;top:0;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:56px;padding:0;border:1px solid var(--line);background:var(--paper);color:var(--muted);text-decoration:none;pointer-events:auto;transition:color .2s,background .2s}
+.solution-navigation a[rel="prev"]{left:8px;border-radius:22px}
+.solution-navigation a[rel="next"]{right:8px;border-radius:22px}
+.solution-navigation svg{width:24px;height:24px;flex-shrink:0}
+.solution-navigation a:hover,.solution-navigation a:focus-visible{color:var(--ink);background:var(--mist)}
+.solution-navigation a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.solution-navigation-label{position:absolute;white-space:nowrap;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:.75rem;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}
+.solution-navigation a[rel="prev"] .solution-navigation-label{left:calc(100% + 8px)}
+.solution-navigation a[rel="next"] .solution-navigation-label{right:calc(100% + 8px)}
+.solution-navigation a:hover .solution-navigation-label,.solution-navigation a:focus-visible .solution-navigation-label{opacity:1;visibility:visible}
+@media(max-width:1300px){.solution-navigation a{width:24px;height:48px}.solution-navigation a[rel="prev"]{left:0;border-left:0;border-radius:0 12px 12px 0}.solution-navigation a[rel="next"]{right:0;border-right:0;border-radius:12px 0 0 12px}.solution-navigation svg{width:20px;height:20px}}
+@media(max-width:650px){.solution-navigation-label{display:none}}

@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -32,6 +33,7 @@ export default function DrugstorePage() {
   const armor = armors.find(item => item.slug === 'droguerias')!
   return <main id="main" className="commercial-page drugstore-page">
     <Seo title="Gestión para droguerías | Lotes, inventario y pedidos | SAYRI" description="Conecta catálogo de medicamentos, compras, inventario por lote y vencimiento y pedidos de venta con SAYRI. Conoce la base para gestionar tu droguería."/>
+    <SolutionNavigation slug="droguerias"/>
     <div className="commercial-hero"><div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / DROGUERÍAS</p><h1>Cada lote identificado.<br/><em>Tu operación conectada.</em></h1><p className="lead">Organiza medicamentos, compras, existencias y pedidos con información de lote y vencimiento al alcance de tu equipo.</p><p className="commercial-intro">Una base especializada para conectar el abastecimiento, la recepción y la gestión comercial de tu droguería. Implementamos las pantallas y conexiones según tus procesos.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#modulos-drogueria">Explorar la solución ↓</a></div></div><div className="commercial-portrait"><span className="commercial-portrait-label">DEL MEDICAMENTO AL PEDIDO. CADA DATO CUENTA.</span><SectorMascot armor={armor} priority="high"/><p>SAYRI DROGUERÍAS<span>Tu especialista en lotes y gestión comercial</span></p></div></div>
     <SolutionTabs slug="droguerias">
     <section id="modulos-drogueria" aria-labelledby="drugstore-modules"><div className="commercial-section-heading"><div><p className="eyebrow">LOS DATOS QUE ACOMPAÑAN TU OPERACIÓN</p><h2 id="drugstore-modules">Del catálogo al pedido,<br/><em>con más orden.</em></h2></div><p className="lead">Explora las funciones disponibles como base para construir tu sistema interno y un catálogo privado para clientes.</p></div><div className="commercial-module-grid">{modules.map((module, index) => <article key={module.title}><span className="commercial-module-index">0{index + 1} / GESTIÓN</span><h3>{module.title}</h3><p>{module.benefit}</p><details><summary>Explorar funcionalidades <span aria-hidden="true">+</span></summary><ul>{module.features.map(feature => <li key={feature}>{feature}</li>)}</ul></details></article>)}</div></section>

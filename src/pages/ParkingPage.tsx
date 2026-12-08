@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -25,6 +26,7 @@ export default function ParkingPage() {
   const armor = armors.find(item => item.slug === 'cocheras')!
   return <main id="main" className="parking-page">
     <Seo title="Sayri Cocheras | Servicios, espacios y caja" description="Conoce la base de SAYRI para cocheras: placa, servicios, espacios, pagos y caja. Definamos el desarrollo de estadías, tarifas y salida con cobro para tu parking."/>
+    <SolutionNavigation slug="cocheras"/>
     <div className="parking-hero"><div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / COCHERAS</p><h1>Una base para tu cochera.<br/><em>Un alcance a tu medida.</em></h1><p className="lead">Aprovecha placa, clientes, servicios, espacios, pagos y caja para construir la gestión de tu estacionamiento.</p><p className="parking-caption">El registro de estadías con ingreso, salida, ticket y cálculo automático de tarifas es el desarrollo principal. Las pantallas se construyen conectadas a la base disponible.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#funcionalidades">Explorar la base disponible ↓</a></div></div><div className="parking-portrait"><SectorMascot armor={armor} priority="high"/><p>SAYRI COCHERAS <span>Una base para organizar tu atención y caja</span></p></div></div>
     <SolutionTabs slug="cocheras">
     <section id="funcionalidades" aria-labelledby="parking-features"><p className="eyebrow">LA BASE DISPONIBLE</p><h2 id="parking-features">Conecta la información<br/>de tu operación.</h2><p className="lead">Estos módulos ofrecen un punto de partida administrativo. Las funciones específicas de estacionamiento se desarrollan según tus reglas de atención.</p><div className="parking-grid">{features.map(([title, text], i) => <article key={title}><span className="eyebrow">0{i + 1} / GESTIÓN</span><h3>{title}</h3><p>{text}</p></article>)}</div></section>

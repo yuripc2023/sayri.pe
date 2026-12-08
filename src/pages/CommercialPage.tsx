@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -11,6 +12,7 @@ export default function CommercialPage() {
   const armor = armors.find(item => item.slug === 'comercial')!
   return <main id="main" className="commercial-page">
     <Seo title="ERP Comercial | Ventas, inventarios y finanzas | SAYRI" description="Conecta ventas, compras, inventarios, facturación, cobranzas y caja con el ERP Comercial de SAYRI. Una plataforma web modular para tu negocio."/>
+    <SolutionNavigation slug="comercial"/>
     <div className="commercial-hero">
       <div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / ERP COMERCIAL</p><h1>Más orden para operar.<br/><em>Más información para decidir.</em></h1><p className="lead">Conecta las áreas de tu negocio: pedidos, ventas, compras, inventarios y cobranzas en una sola plataforma.</p><p className="commercial-intro">Consulta tus existencias, conoce tus cuentas pendientes y revisa el desempeño comercial con información centralizada. Empieza con los módulos que tu empresa necesita.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#modulos-comerciales">Conocer los módulos ↓</a></div></div>
       <div className="commercial-portrait"><span className="commercial-portrait-label">UN MISMO NÚCLEO. TU OPERACIÓN CONECTADA.</span><SectorMascot armor={armor} priority="high"/><p>SAYRI COMERCIAL <span>Tu especialista en gestión comercial</span></p></div>

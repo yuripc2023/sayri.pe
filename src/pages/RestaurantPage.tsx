@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -26,6 +27,7 @@ export default function RestaurantPage() {
   const armor = armors.find(item => item.slug === 'restaurantes')!
   return <main id="main" className="commercial-page restaurant-page">
     <Seo title="Gestión para restaurantes | Carta, mesas y caja | SAYRI" description="Conecta carta, mesas, pedidos y caja con SAYRI Restaurantes. Conoce la base para implementar tu carta QR y organizar compras, inventario y atención."/>
+    <SolutionNavigation slug="restaurantes"/>
     <div className="commercial-hero"><div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / RESTAURANTES</p><h1>Tu carta organizada.<br/><em>Tu atención conectada.</em></h1><p className="lead">Reúne carta, ambientes, mesas, pedidos y caja para ordenar la operación de tu restaurante.</p><p className="commercial-intro">Construimos la web y las pantallas de atención sobre la base disponible. Empieza por carta QR, mesas, toma de pedidos y cobro, con los flujos validados para tu negocio.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#modulos-restaurantes">Explorar la solución ↓</a></div></div><div className="commercial-portrait"><span className="commercial-portrait-label">CARTA, EQUIPO Y ATENCIÓN EN EL MISMO ENTORNO.</span><SectorMascot armor={armor} priority="high"/><p>SAYRI RESTAURANTES<span>Tu especialista en mesas, pedidos y gestión comercial</span></p></div></div>
     <SolutionTabs slug="restaurantes">
     <section id="modulos-restaurantes" aria-labelledby="restaurant-modules"><div className="commercial-section-heading"><div><p className="eyebrow">UNA BASE PARA TU RESTAURANTE</p><h2 id="restaurant-modules">De la carta a la cuenta,<br/><em>con más orden.</em></h2></div><p className="lead">Explora las funciones disponibles para conectar la información de tus productos con la atención y la administración.</p></div><div className="commercial-module-grid">{modules.map((module, index) => <article key={module.title}><span className="commercial-module-index">0{index + 1} / GESTIÓN</span><h3>{module.title}</h3><p>{module.benefit}</p><details><summary>Explorar funcionalidades <span aria-hidden="true">+</span></summary><ul>{module.features.map(feature => <li key={feature}>{feature}</li>)}</ul></details></article>)}</div></section>

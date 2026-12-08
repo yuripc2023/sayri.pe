@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -26,6 +27,7 @@ export default function LogisticsPage() {
   const armor = armors.find(item => item.slug === 'distribucion-logistica')!
   return <main id="main" className="logistics-page">
     <Seo title="Distribución y logística | Flota y despachos | SAYRI" description="Organiza vehículos, cargas consolidadas, programación, entregas e inventario con SAYRI. Conecta la información de tu operación logística en una sola plataforma."/>
+    <SolutionNavigation slug="distribucion-logistica"/>
     <div className="logistics-hero">
       <div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / DISTRIBUCIÓN Y LOGÍSTICA</p><h1>Cada carga en orden.<br/><em>Cada entrega con contexto.</em></h1><p className="lead">Conecta vehículos, documentos y mercadería para organizar tus despachos desde la preparación hasta la entrega.</p><p className="logistics-note">Una base para transporte de carga y distribución, con cargas consolidadas, programación y control de inventario. Definimos las pantallas y conexiones que necesita tu equipo.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#funcionalidades">Explorar la solución ↓</a></div></div>
       <div className="logistics-portrait"><span className="eyebrow">DEL ALMACÉN A CADA DESTINO</span><SectorMascot armor={armor} priority="high"/><p>SAYRI DISTRIBUCIÓN<span>Tu especialista en cargas y entregas</span></p></div>

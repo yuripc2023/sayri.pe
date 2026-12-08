@@ -1,10 +1,18 @@
 /* En celular, presentar la mascota antes del contenido de cada solución. */
 @media (max-width: 650px) {
+  .solution-swipe-surface {
+    overflow: clip;
+    cursor: grab;
+  }
+  .solution-swipe-dragging { cursor: grabbing; }
   .commercial-hero > .commercial-portrait,
   .parking-hero > .parking-portrait,
   .elections-hero > .elections-portrait,
   .logistics-hero > .logistics-portrait,
   .solution-hero > .solution-portrait {
     order: -1;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
   }
 }

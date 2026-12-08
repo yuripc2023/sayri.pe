@@ -601,3 +601,27 @@ Build correcto y Playwright en Ferreterías: seis factores, etiqueta de IGV y au
 ### Soluciones en celular — 20 de noviembre de 2026
 
 Las páginas de soluciones muestran el retrato de la mascota antes del texto hasta 650px mediante orden visual CSS; el orden semántico del documento se conserva. Build correcto. Playwright sobre el build local: 14 soluciones a 390, 768 y 1440px (42 comprobaciones), sin overflow horizontal y con el orden CSS esperado. Captura móvil: `output/playwright/solution-mascot-mobile.png`. No se desplegó este ajuste.
+
+### Navegación entre rubros — 7 de diciembre de 2026
+
+Se añadieron enlaces al rubro anterior y siguiente antes del hero en todas las soluciones, incluidas las pendientes. Muestran el nombre del destino y recorren circularmente el orden de `solutions`. En móvil aparecen antes de la mascota. Se aislaron de los estilos globales del menú móvil.
+
+Build y pruebas de leads y experiencia correctos. Playwright: navegación de ida y vuelta entre Estudios jurídicos y Transporte de pasajeros a 390, 768 y 1440 px. Capturas en `output/playwright/sector-navigation-*.png`; la captura se tomó sin esperar la decodificación de la mascota. Sin errores de consola observados. No se repitieron las pruebas de formulario simulado, WebGL ni la matriz completa de rutas porque el cambio es navegación HTML. No se desplegó.
+
+### Flechas laterales entre rubros — 7 de diciembre de 2026
+
+Se sustituyó el bloque superior por dos flechas fijas y discretas en los bordes laterales, sin ocupar espacio en el hero. En pantallas de hasta 1300 px se ajustan a una franja de 24 × 48 px; en escritorio miden 44 × 56 px. Los destinos tienen etiquetas accesibles y se muestran al pasar el cursor o enfocar en escritorio/tablet.
+
+Build correcto. Playwright comprobó ida y vuelta y navegación después de desplazar la página a 390, 768 y 1440 px, sin overflow horizontal ni errores de consola observados. Se revisaron las tres capturas `output/playwright/sector-side-arrows-*.png`; se estrecharon después los controles de tablet para evitar que invadan el texto. Las capturas no esperaron la decodificación de la mascota. No se repitió la matriz completa de rutas ni el formulario, WebGL o pruebas de servicios para este ajuste de presentación. Sin despliegue.
+
+### Deslizamiento móvil entre rubros — 7 de diciembre de 2026
+
+En anchos de hasta 650 px, el retrato del hero acepta un gesto horizontal con dedo o arrastre de mouse: izquierda abre el siguiente rubro y derecha el anterior. Se requiere al menos 60 px y predominio horizontal de 1,5 veces el vertical. Los movimientos con intención vertical, cancelados, multitáctiles o breves no navegan. Se conserva `pan-y pinch-zoom`, las flechas accesibles y los enlaces existentes. Los listeners se retiran al desmontar o cambiar de rubro.
+
+Build, pruebas de leads y experiencia correctos. Playwright CLI: arrastre de mouse hacia ambos lados y rechazo de arrastre breve/vertical; emulación táctil Chromium mediante CDP con navegación hacia ambos lados, rechazo de gesto breve/cancelado y desplazamiento vertical nativo de 233 px sin navegar. Capturas revisadas y sin overflow a 390, 768 y 1440 px: `output/playwright/sector-swipe-*.png`. Sin errores de consola observados. No se probó en un dispositivo físico, Safari, ni la matriz completa de rubros. No se repitió el formulario con API simulada ni WebGL para este cambio de navegación HTML. Sin despliegue.
+
+### Seguimiento visual del arrastre — 7 de diciembre de 2026
+
+La mascota y su tarjeta siguen el desplazamiento horizontal del puntero en móvil, con actualizaciones directas de `transform` sin setState por frame. Al soltar, sale en la dirección del gesto en 180 ms si alcanza el umbral; un gesto corto o cancelado retorna en 220 ms. La superficie recorta el desplazamiento para evitar overflow y mantiene el scroll vertical nativo. Las animaciones se cancelan y limpian al desmontar o cambiar el tamaño compatible. Con movimiento reducido se omiten las transiciones de salida/retorno.
+
+Build y pruebas de leads/experiencia correctos. Playwright CLI: seguimiento de -100 px con mouse y toque simulado, +180 px en sentido inverso, navegación Comercial/Distribución en ambos sentidos, retorno de arrastre de -30 px sin navegación, retorno ante touchCancel, scroll vertical nativo de 193 px y retorno con reduced motion. Revisadas capturas de arrastre `output/playwright/sector-live-touch-390.png` y reposo `sector-drag-rest-{390,768,1440}.png`; sin overflow a esas resoluciones ni errores de consola observados. No se probó dispositivo físico, Safari ni todos los rubros. Sin cambios al formulario o WebGL y sin despliegue.

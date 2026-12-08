@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -42,6 +43,7 @@ export default function HardwarePage() {
   const armor = armors.find(item => item.slug === 'ferreterias')!
   return <main id="main" className="commercial-page hardware-page">
     <Seo title="Software para ferreterías | Ventas, inventario y rentabilidad | SAYRI" description="Conecta ventas, inventario por tienda, compras, caja y facturación con SAYRI Ferreterías. Explora reportes de rentabilidad por producto, marca y vendedor."/>
+    <SolutionNavigation slug="ferreterias"/>
     <div className="commercial-hero"><div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / FERRETERÍAS</p><h1>Miles de productos.<br/><em>Una gestión con orden.</em></h1><p className="lead">Conecta ventas, inventario, compras, caja y facturación. Atiende tu mostrador con más orden y conoce la utilidad que aporta cada producto.</p><p className="commercial-intro">Desde una ferretería independiente hasta una operación con varias sedes: organiza miles de referencias, sus presentaciones y los resultados de tu negocio en un mismo entorno.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#modulos-ferreteria">Explorar la solución ↓</a></div></div><div className="commercial-portrait"><span className="commercial-portrait-label">CADA REFERENCIA, CADA PRESENTACIÓN, CADA TIENDA.</span><SectorMascot armor={armor} priority="high"/><p>SAYRI FERRETERÍAS<span>Tu especialista en productos y gestión comercial</span></p></div></div>
     <SolutionTabs slug="ferreterias">
     <section className="hardware-challenges" aria-labelledby="hardware-challenges"><p className="eyebrow">DEL MOSTRADOR A LA GERENCIA</p><h2 id="hardware-challenges">Menos información dispersa.<br/><em>Más control de tu ferretería.</em></h2><p className="lead">Ordena los procesos que influyen en la atención, la reposición y el resultado de cada día.</p><div className="hardware-challenge-grid">{challenges.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section>

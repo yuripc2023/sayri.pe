@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -26,6 +27,7 @@ export default function DentalPage() {
   const armor = armors.find(item => item.slug === 'odontologia')!
   return <main id="main" className="commercial-page dental-page">
     <Seo title="Gestión odontológica | Pacientes, agenda y cobros | SAYRI" description="Conecta pacientes, agenda, registros odontológicos, recetas y cobranza con SAYRI Dental. Una base para implementar la gestión de tu consultorio o clínica."/>
+    <SolutionNavigation slug="odontologia"/>
     <div className="commercial-hero"><div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / ODONTOLOGÍA</p><h1>Cada atención cuenta.<br/><em>Conecta tu consultorio.</em></h1><p className="lead">Organiza pacientes, citas, registros odontológicos, recetas y cobros con una base pensada para tu equipo.</p><p className="commercial-intro">Construimos las pantallas y conexiones que necesita tu consultorio o clínica. Empieza por los procesos de atención y administración que quieres ordenar.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#modulos-odontologia">Explorar la solución ↓</a></div></div><div className="commercial-portrait"><span className="commercial-portrait-label">PACIENTES, EQUIPO Y GESTIÓN EN EL MISMO ENTORNO.</span><SectorMascot armor={armor} priority="high"/><p>SAYRI DENTAL<span>Tu especialista en gestión odontológica</span></p></div></div>
     <SolutionTabs slug="odontologia">
     <section id="modulos-odontologia" aria-labelledby="dental-modules"><div className="commercial-section-heading"><div><p className="eyebrow">UNA BASE PARA TU CONSULTORIO</p><h2 id="dental-modules">Más contexto para atender.<br/><em>Más orden para gestionar.</em></h2></div><p className="lead">Explora las funciones disponibles para conectar la información de pacientes con la operación diaria de tu equipo.</p></div><div className="commercial-module-grid">{modules.map((module, index) => <article key={module.title}><span className="commercial-module-index">0{index + 1} / GESTIÓN</span><h3>{module.title}</h3><p>{module.benefit}</p><details><summary>Explorar funcionalidades <span aria-hidden="true">+</span></summary><ul>{module.features.map(feature => <li key={feature}>{feature}</li>)}</ul></details></article>)}</div></section>

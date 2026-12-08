@@ -1,3 +1,4 @@
+import { SolutionNavigation } from '../components/solutions/SolutionNavigation'
 import { SolutionTabs } from '../components/solutions/SolutionTabs'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/shared/Seo'
@@ -34,6 +35,7 @@ export default function ElectionsPage() {
   const armor = armors.find(item => item.slug === 'elecciones')!
   return <main id="main" className="elections-page">
     <Seo title="Suffrage | Elecciones con claridad y control | SAYRI" description="Organiza procesos electorales con Suffrage: padrones, candidaturas, votación asistida e identificada, resultados y herramientas para elecciones escolares." />
+    <SolutionNavigation slug="elecciones"/>
     <div className="elections-hero">
       <div><Link className="text-link" to="/soluciones">← Todas las soluciones</Link><p className="eyebrow">SAYRI / ELECCIONES / SUFFRAGE</p><h1>Organiza tus elecciones con <em>claridad y control.</em></h1><p className="lead">Gestiona participantes, listas y candidaturas; administra la jornada electoral y consulta los resultados desde un solo lugar.</p><div className="actions"><ScheduleDemoButton/><a className="text-link" href="#funcionalidades">Conocer sus funcionalidades ↓</a></div><p className="elections-caption">Votación asistida e identificada, operada por personal autorizado.</p></div>
       <div className="elections-portrait"><SectorMascot armor={armor} priority="high"/><p>SUFFRAGE <span>Tu coordinador electoral</span></p></div>
