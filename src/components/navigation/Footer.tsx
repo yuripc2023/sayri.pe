@@ -17,8 +17,8 @@ export function Footer() {
       <div className="footer-identity">
         <Link className="footer-logo" to="/" aria-label="Sayri, inicio"><img className="footer-sayri" src={whiteLogo} alt="Sayri" width="190" height="66"/></Link>
         <p className="footer-tagline">Tu empresa conectada.<br/><span>Más posibilidades para crecer.</span></p>
-        <p className="footer-description">Plataforma empresarial para conectar la información, los procesos y las personas de tu organización.</p>
-        <a className="footer-parent" href="https://atic.pe" target="_blank" rel="noreferrer">Una plataforma de <strong>ATIC Perú</strong> <span aria-hidden="true">↗</span></a>
+        <p className="footer-description">Ecosistema tecnológico que administra microprocesos y conecta la información, las herramientas y las personas de tu organización.</p>
+        <a className="footer-parent" href="https://atic.pe" target="_blank" rel="noreferrer">Un ecosistema de <strong>ATIC Perú</strong> <span aria-hidden="true">↗</span></a>
       </div>
       <nav className="footer-links" aria-labelledby="footer-platform-title">
         <h2 id="footer-platform-title">Plataforma</h2>

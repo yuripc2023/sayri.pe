@@ -39,7 +39,7 @@ export function PlatformOverview() {
     <div className="platform-layout">
       <div className="platform-copy"><p className="eyebrow">SAYRI · TU EMPRESA CONECTADA</p>
         <h2 id="experience-cta-title">Tu empresa contigo.<br/><em>Desde donde estés.</em></h2>
-        <p className="platform-description">Accede a SAYRI desde el navegador de tu computadora, tablet o celular, sin instalar un programa de escritorio. Tu equipo trabaja con información centralizada y una plataforma preparada para incorporar nuevas funciones conforme crece tu operación.</p>
+        <p className="platform-description">Accede a SAYRI desde el navegador de tu computadora, tablet o celular, sin instalar un programa de escritorio. Tu equipo administra microprocesos con información centralizada dentro de un ecosistema preparado para incorporar nuevas funciones conforme crece tu operación.</p>
         <div className="platform-promise"><span aria-hidden="true">+</span><p>Una arquitectura web que crece contigo.<br/><strong>Acceso con conexión a internet y permisos de usuario.</strong></p></div>
         <div className="platform-actions"><ScheduleDemoButton /><a className="text-link" href="#platform-benefits">Explorar la plataforma <span aria-hidden="true">↓</span></a></div>
       </div>

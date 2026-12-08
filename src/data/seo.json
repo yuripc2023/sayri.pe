@@ -1,11 +1,11 @@
 {
   "/": {
-    "title": "SAYRI | Software de gestión empresarial y ERP en Perú",
-    "description": "Conecta ventas, compras, inventarios, facturación y cobranza con SAYRI. Software de gestión empresarial adaptable a tu sector. Solicita una demostración."
+    "title": "SAYRI | Ecosistema tecnológico para administrar microprocesos",
+    "description": "SAYRI es un ecosistema tecnológico que administra microprocesos y conecta personas, información y herramientas. Empieza con una tarea y crece según tu operación."
   },
   "/soluciones": {
-    "title": "Software de gestión por sector | Soluciones SAYRI",
-    "description": "Explora las soluciones de SAYRI para comercio, logística, droguerías, ferreterías, educación y otros sectores. Conoce sus funciones y solicita una demo."
+    "title": "Soluciones por rubro | Ecosistema tecnológico SAYRI",
+    "description": "Explora cómo el ecosistema SAYRI conecta microprocesos de comercio, restaurantes, odontología, logística y otros rubros. Conoce cada solución y solicita una demo."
   },
   "/soluciones/elecciones": {
     "title": "Suffrage | Elecciones con claridad y control | SAYRI",
@@ -16,8 +16,8 @@
     "description": "Conoce la base de SAYRI para cocheras: placa, servicios, espacios, pagos y caja. Definamos el desarrollo de estadías, tarifas y salida con cobro para tu parking."
   },
   "/soluciones/comercial": {
-    "title": "ERP Comercial | Ventas, inventarios y finanzas | SAYRI",
-    "description": "Conecta ventas, compras, inventarios, facturación, cobranzas y caja con el ERP Comercial de SAYRI. Una plataforma web modular para tu negocio."
+    "title": "SAYRI Comercial | Ventas, inventarios y microprocesos conectados",
+    "description": "Conecta pedidos, ventas, compras, inventarios, facturación y cobranza con SAYRI Comercial. Microprocesos conectados según las necesidades de tu negocio."
   },
   "/soluciones/distribucion-logistica": {
     "title": "Distribución y logística | Flota y despachos | SAYRI",

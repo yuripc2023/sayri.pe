@@ -14,7 +14,7 @@ export function pageSeo(path: string, fallback?: { title: string; description?: 
   return {
     pathname,
     title: page?.title ?? fallback?.title ?? (pending ? `${pending.name} | Próximamente` : 'Página no encontrada | SAYRI'),
-    description: page?.description ?? fallback?.description ?? pending?.description ?? 'Explora las soluciones de gestión empresarial de SAYRI.',
+    description: page?.description ?? fallback?.description ?? pending?.description ?? 'Explora las soluciones del ecosistema tecnológico SAYRI para administrar microprocesos.',
     noindex: !page || !!fallback?.noindex,
     canonical: `${siteUrl}${pathname === '/' ? '/' : pathname}`,
   }
@@ -22,8 +22,8 @@ export function pageSeo(path: string, fallback?: { title: string; description?: 
 // Shared by the prerenderer and client navigation to keep social previews identical.
 export function socialMetadata(page: ReturnType<typeof pageSeo>) {
   return {
-    openGraph: { 'og:site_name': 'SAYRI', 'og:locale': 'es_PE', 'og:type': 'website', 'og:title': page.title, 'og:description': page.description, 'og:url': page.canonical, 'og:image': socialImage, 'og:image:secure_url': socialImage, 'og:image:type': 'image/png', 'og:image:width': '620', 'og:image:height': '292', 'og:image:alt': 'SAYRI, plataforma de gestión empresarial' },
-    twitter: { 'twitter:card': 'summary_large_image', 'twitter:title': page.title, 'twitter:description': page.description, 'twitter:image': socialImage, 'twitter:image:alt': 'SAYRI, plataforma de gestión empresarial' },
+    openGraph: { 'og:site_name': 'SAYRI', 'og:locale': 'es_PE', 'og:type': 'website', 'og:title': page.title, 'og:description': page.description, 'og:url': page.canonical, 'og:image': socialImage, 'og:image:secure_url': socialImage, 'og:image:type': 'image/png', 'og:image:width': '620', 'og:image:height': '292', 'og:image:alt': 'SAYRI, ecosistema tecnológico que administra microprocesos' },
+    twitter: { 'twitter:card': 'summary_large_image', 'twitter:title': page.title, 'twitter:description': page.description, 'twitter:image': socialImage, 'twitter:image:alt': 'SAYRI, ecosistema tecnológico que administra microprocesos' },
   }
 }
 export function structuredData(path: string) {
@@ -31,7 +31,7 @@ export function structuredData(path: string) {
   const solution = solutions.find(item => page.pathname === `/soluciones/${item.slug}`)
   const graph: Record<string, unknown>[] = [
     { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'SAYRI', url: `${siteUrl}/`, logo: socialImage, parentOrganization: { '@type': 'Organization', name: 'ATIC Perú', url: 'https://atic.pe' } },
-    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'SAYRI', url: `${siteUrl}/`, inLanguage: 'es-PE', publisher: { '@id': `${siteUrl}/#organization` } },
+    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'SAYRI', description: seoPages['/'].description, url: `${siteUrl}/`, inLanguage: 'es-PE', publisher: { '@id': `${siteUrl}/#organization` } },
     { '@type': page.pathname === '/soluciones' ? 'CollectionPage' : 'WebPage', '@id': `${page.canonical}#webpage`, url: page.canonical, name: page.title, description: page.description, inLanguage: 'es-PE', isPartOf: { '@id': `${siteUrl}/#website` } },
   ]
   if (solution && !page.noindex) {

@@ -54,8 +54,8 @@ export function SectorHangar() {
   return <section id="sectores" className={`sector-hangar ${paused ? 'hangar-paused' : ''}`} style={{ '--suit-color': armor.color, '--visible-count': visibleCount, '--center-slot': centerSlot } as CSSProperties} aria-labelledby="hangar-title">
     <div className="hangar-top"><span><i/> SAYRI / SISTEMAS ESPECIALIZADOS</span><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? 'Activar movimiento' : 'Pausar movimiento'} <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span></button></div>
     <div className="hangar-introduction">
-      <div className="hangar-copy"><p className="hangar-kicker">UN MISMO NÚCLEO. MÚLTIPLES PERSONALIDADES.</p><h1 id="hangar-title">Cada negocio tiene su <em>poder.</em></h1></div>
-      <div className="hangar-guide"><p className="hangar-intro">Muchas formas de trabajar. Una inteligencia que las conecta. Elige el SAYRI que entiende tu rubro.</p><span>EXPLORA EL HANGAR <span aria-hidden="true">↓</span></span></div>
+      <div className="hangar-copy"><p className="hangar-kicker">ECOSISTEMA TECNOLÓGICO SAYRI</p><h1 id="hangar-title">SAYRI conecta tus <em>microprocesos.</em></h1></div>
+      <div className="hangar-guide"><p className="hangar-intro">SAYRI es un ecosistema tecnológico que administra microprocesos y conecta personas, información y herramientas. Explora cómo se adapta a tu rubro.</p><span>EXPLORA EL HANGAR <span aria-hidden="true">↓</span></span></div>
     </div>
     <div className="hangar-display">
       <div className="hangar-stage-label" aria-hidden="true"><span>SAYRI / GALERÍA DE ESPECIALIDADES</span><span>{visibleCount} EN EXHIBICIÓN · {armors.length} POR DESCUBRIR</span></div>

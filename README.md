@@ -27,7 +27,7 @@ La implementación modular está en `src/experience/`. Análisis, arquitectura, 
 
 Definir `VITE_CALENDAR_URL` en `.env` para activar el enlace de agenda. Si no existe, `ScheduleDemoButton` reutiliza WhatsApp. El contacto se centraliza en `src/config/contact.ts`.
 
-Rutas existentes: `/`, `/soluciones` y `/soluciones/:slug`, con trece sectores definidos en `src/data/solutions.ts`. Las páginas de solución pendientes tienen `noindex,follow` y no se incluyen en `public/sitemap.xml`. La navegación conserva las anclas plataforma, procesos, sectores, sayri-ai, casos, faq y contacto.
+Rutas existentes: `/`, `/soluciones` y `/soluciones/:slug`, con quince rubros definidos en `src/data/solutions.ts`. La solución pendiente Encomiendas tiene `noindex,follow` y queda fuera del sitemap generado en `dist/sitemap.xml`. La navegación conserva las anclas de las secciones existentes, incluidas plataforma, procesos, sectores, faq y contacto.
 
 ## Formulario de contacto
 
@@ -41,4 +41,25 @@ Si el navegador bloquea por CORS, habilitar en el backend el origen exacto de `w
 
 Se reutilizan los logos oficiales disponibles. No se descargaron modelos, imágenes ni fuentes adicionales para la experiencia. La fuente existente Roboto continúa cargándose desde Google Fonts. No hay modelos GLB/GLTF ni texturas pesadas. La analítica GA/GTM/Meta no está instalada.
 
-La web es una SPA; los metadatos iniciales existen en index.html y el contenido semántico se renderiza con React. No hay SSR/prerender. Publicar requiere desplegar `dist/` y configurar fallback de rutas al index.html.
+La navegación usa React Router, pero el build prerenderiza HTML propio para cada ruta: contenido, título, descripción, canonical y datos estructurados están disponibles sin ejecutar JavaScript. Publicar requiere subir todo `dist/` y servir el `index.html` de cada carpeta, conservando HTTP 404 para rutas inexistentes. No devolver la portada con HTTP 200 para cualquier URL. En nginx, consultar `deploy/nginx.conf.example`.
+
+
+## Identidad y resultados de Google
+
+SAYRI es un ecosistema tecnológico que administra microprocesos y conecta personas, información y herramientas. Esta definición se usa en el contenido visible, títulos, descripciones, metadatos sociales y datos estructurados. `src/data/seo.json` centraliza los títulos y descripciones; `src/config/seo.ts` los comparte entre prerender y navegación. El build genera el sitemap de las 18 rutas indexables; Encomiendas permanece pendiente y noindex.
+
+Los enlaces adicionales bajo un resultado se llaman sitelinks. Google los selecciona automáticamente: no existe una etiqueta ni un schema que garantice el formato de otro sitio. Se conservan títulos y descripciones específicos por rubro, enlaces HTML desde portada/catálogo/footer y breadcrumbs. No se ocultan las páginas legales para intentar forzar otra selección. Referencia: [sitelinks de Google](https://developers.google.com/search/docs/appearance/sitelinks).
+
+Después de publicar:
+
+1. Verificar la propiedad de dominio `sayri.pe` en [Search Console](https://search.google.com/search-console).
+2. En Sitemaps, enviar `https://www.sayri.pe/sitemap.xml`.
+3. Inspeccionar la portada, `/soluciones` y las páginas de rubro prioritarias. Revisar la última fecha de rastreo, si se permite indexar y la canonical elegida por Google. Usar la prueba de URL publicada para comprobar el contenido actualizado y solicitar indexación.
+4. Revisar el informe de indexación para distinguir páginas descubiertas, rastreadas sin indexar, excluidas o duplicadas; investigar el motivo de cada una antes de cambiar directivas.
+5. Mantener la identidad y los enlaces a la web oficial consistentes también en otras webs propias, como `sayri.atic.pe`, que aparece en la captura del usuario. Este repositorio no modifica ese sitio.
+
+[Solicitar un nuevo rastreo](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) no garantiza indexación ni sitelinks, y la actualización puede tardar días o semanas. Sin acceso a Search Console no se puede concluir por una búsqueda qué páginas están indexadas ni por qué se eligió un resultado.
+
+Comprobación HTTP pública del 7 de diciembre de 2026: portada con 200 y HTML prerenderizado; Comercial redirige 302 a la variante con barra y responde 200 con título/canonical propios; robots permite rastreo y anuncia un sitemap con 18 URL. En esas respuestas aún figura la identidad anterior como ERP. No se verificaron todas las URL públicas, Googlebot ni la configuración privada de CloudFront/Search Console. La redirección temporal y la canonical sin barra son una inconsistencia que conviene unificar en hosting; no se ha demostrado que causen la selección de resultados. Esta revisión no modifica producción.
+
+Validación local: `pnpm build` y `node tests/seo.test.mjs`.

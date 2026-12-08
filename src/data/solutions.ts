@@ -14,7 +14,7 @@ if (parking) {
 const commercial = solutions.find(solution => solution.slug === "comercial")
 if (commercial) {
   commercial.available = true
-  commercial.description = "Conecta ventas, compras, inventarios, facturación, cobranzas y caja con un ERP modular para tu negocio."
+  commercial.description = "Conecta los microprocesos de pedidos, ventas, compras, inventarios, facturación, cobranzas y caja dentro del ecosistema SAYRI."
 }
 
 const logistics = solutions.find(solution => solution.slug === 'distribucion-logistica')

@@ -2,6 +2,8 @@ import { contact } from '../../config/contact'
 import './faq.css'
 
 const questions = [
+  ['¿Qué es SAYRI?', 'SAYRI es un ecosistema tecnológico que administra microprocesos y conecta personas, información y herramientas. Puedes empezar por una tarea concreta y conectar otras capacidades según las necesidades de tu operación.'],
+  ['¿Qué es un microproceso?', 'Es una acción concreta del trabajo diario, como registrar un cliente, tomar un pedido o registrar un pago. SAYRI conecta estas acciones para que la información acompañe el recorrido de tu operación.'],
   ['¿Tengo que implementar todo SAYRI?', 'Puedes empezar con un proceso concreto y un alcance definido. Primero revisamos qué necesita tu operación y acordamos por dónde comenzar.'],
   ['¿Puedo agregar nuevas capacidades después?', 'Sí. Puedes incorporar nuevas capacidades a medida que tu operación lo requiera. Revisamos cómo conectarlas con los procesos que ya utilizas y definimos el alcance de cada etapa.'],
   ['¿SAYRI funciona en celular?', 'SAYRI cuenta con capacidades móviles para distintos procesos, como consultar clientes o registrar pedidos. En la demostración podemos revisar cuáles se ajustan al trabajo de tu equipo.'],

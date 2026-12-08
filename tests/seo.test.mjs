@@ -7,6 +7,25 @@ const pages = JSON.parse(await readFile('src/data/seo.json', 'utf8'))
 const origin = 'https://www.sayri.pe'
 const read = path => readFile(resolve('dist', `.${path}`, 'index.html'), 'utf8')
 
+test('SAYRI identity and crawlable sector links agree in the initial HTML', async () => {
+  const home = await read('/')
+  assert.match(pages['/'].title, /Ecosistema tecnológico/)
+  assert.match(pages['/'].description, /administra microprocesos/)
+  assert.match(home, /<h1[^>]*>SAYRI conecta tus <em>microprocesos\.<\/em><\/h1>/)
+  assert.ok(home.includes('SAYRI es un ecosistema tecnológico que administra microprocesos'))
+  const graph = JSON.parse(home.match(/<script id="sayri-structured-data" type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+  assert.equal(graph.find(item => item['@type'] === 'WebSite').description, pages['/'].description)
+  const catalogue = await read('/soluciones')
+  for (const path of Object.keys(pages)) {
+    const html = await read(path)
+    assert.doesNotMatch(html, /\bERP\b/i, path)
+    if (path.startsWith('/soluciones/')) {
+      assert.ok(home.includes(`href="${path}"`), path)
+      assert.ok(catalogue.includes(`href="${path}"`), path)
+    }
+  }
+})
+
 test('each indexable route ships unique metadata, one h1 and real HTML without JavaScript', async () => {
   const titles = new Set()
   const descriptions = new Set()
@@ -33,7 +52,7 @@ test('each indexable route ships unique metadata, one h1 and real HTML without J
     assert.ok(html.includes('summary_large_image'), path)
     assert.ok(html.includes('property="og:image:width" content="620"'), path)
     if (path !== '/') assert.ok(json['@graph'].some(item => item['@type'] === 'BreadcrumbList'))
-    for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) await access(resolve('dist', '.' + asset))
+    for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) await access(resolve('dist', '.' + decodeURIComponent(asset)))
     assert.ok(!titles.has(info.title), `Duplicate title: ${path}`)
     assert.ok(!descriptions.has(info.description), `Duplicate description: ${path}`)
     titles.add(info.title); descriptions.add(info.description)
@@ -53,7 +72,9 @@ test('404 and pending content are noindex without stale home canonical or descri
     const html = await readFile(file, 'utf8')
     assert.ok(html.includes('noindex,follow'), file)
     assert.ok(!html.includes('rel="canonical"'), file)
-    assert.ok(!html.includes(pages['/'].description), file)
+    assert.ok(!html.includes(`name="description" content="${pages['/'].description}"`), file)
+    const graph = JSON.parse(html.match(/<script id="sayri-structured-data" type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+    assert.notEqual(graph.find(item => item['@type'] === 'WebPage').description, pages['/'].description, file)
   }
 })
 
