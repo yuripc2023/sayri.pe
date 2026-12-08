@@ -65,6 +65,31 @@ test('sitemap includes exactly the canonical indexable routes and robots adverti
   assert.deepEqual(locations.sort(), Object.keys(pages).map(path => origin + path).sort())
   assert.ok((await readFile('dist/robots.txt', 'utf8')).includes(`Sitemap: ${origin}/sitemap.xml`))
   await access('dist/social/sayri.png')
+  for (const icon of ['favicon.svg', 'favicon-96.png', 'favicon.ico', 'apple-touch-icon.png']) {
+    await access(`dist/${icon}`)
+    assert.ok((await read('/')).includes(`href="/${icon}"`), icon)
+  }
+})
+
+test('sector previews ship their own mascot PNG in initial HTML', async () => {
+  const images = new Set()
+  for (const path of Object.keys(pages)) {
+    const sector = path.startsWith('/soluciones/')
+    const imagePath = sector ? `/social/${path.split('/').at(-1)}.png` : '/social/sayri.png'
+    const html = await read(path)
+    for (const attribute of ['property="og:image"', 'property="og:image:secure_url"', 'name="twitter:image"']) {
+      assert.ok(html.includes(`${attribute} content="${origin}${imagePath}"`), path)
+    }
+    const png = await readFile(resolve('dist', '.' + imagePath))
+    assert.equal(png.subarray(1, 4).toString(), 'PNG', path)
+    assert.equal(png.readUInt32BE(16), 620, path)
+    assert.equal(png.readUInt32BE(20), sector ? 620 : 292, path)
+    if (sector) {
+      assert.ok(!images.has(imagePath), path)
+      images.add(imagePath)
+      assert.ok(html.includes('content="Mascota de SAYRI '), path)
+    }
+  }
 })
 
 test('404 and pending content are noindex without stale home canonical or description', async () => {

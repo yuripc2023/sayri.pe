@@ -1,5 +1,6 @@
 import pages from '../data/seo.json'
 import { solutions } from '../data/solutions'
+import { sectorMascots } from '../data/sectorMascots'
 
 export const siteUrl = 'https://www.sayri.pe'
 export const socialImage = `${siteUrl}/social/sayri.png`
@@ -21,9 +22,14 @@ export function pageSeo(path: string, fallback?: { title: string; description?: 
 }
 // Shared by the prerenderer and client navigation to keep social previews identical.
 export function socialMetadata(page: ReturnType<typeof pageSeo>) {
+  const slug = page.pathname.startsWith('/soluciones/') ? page.pathname.slice('/soluciones/'.length) : ''
+  const mascot = Object.hasOwn(sectorMascots, slug) ? sectorMascots[slug] : undefined
+  const image = mascot ? `${siteUrl}/social/${slug}.png` : socialImage
+  const solution = solutions.find(item => item.slug === slug)
+  const alt = mascot ? `Mascota de SAYRI ${solution?.title ?? slug}: ${mascot.role}` : 'SAYRI, ecosistema tecnológico que administra microprocesos'
   return {
-    openGraph: { 'og:site_name': 'SAYRI', 'og:locale': 'es_PE', 'og:type': 'website', 'og:title': page.title, 'og:description': page.description, 'og:url': page.canonical, 'og:image': socialImage, 'og:image:secure_url': socialImage, 'og:image:type': 'image/png', 'og:image:width': '620', 'og:image:height': '292', 'og:image:alt': 'SAYRI, ecosistema tecnológico que administra microprocesos' },
-    twitter: { 'twitter:card': 'summary_large_image', 'twitter:title': page.title, 'twitter:description': page.description, 'twitter:image': socialImage, 'twitter:image:alt': 'SAYRI, ecosistema tecnológico que administra microprocesos' },
+    openGraph: { 'og:site_name': 'SAYRI', 'og:locale': 'es_PE', 'og:type': 'website', 'og:title': page.title, 'og:description': page.description, 'og:url': page.canonical, 'og:image': image, 'og:image:secure_url': image, 'og:image:type': 'image/png', 'og:image:width': '620', 'og:image:height': mascot ? '620' : '292', 'og:image:alt': alt },
+    twitter: { 'twitter:card': 'summary_large_image', 'twitter:title': page.title, 'twitter:description': page.description, 'twitter:image': image, 'twitter:image:alt': alt },
   }
 }
 export function structuredData(path: string) {
