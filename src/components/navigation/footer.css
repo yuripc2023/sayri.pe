@@ -40,3 +40,4 @@ footer.site-footer,html[data-theme="dark"] footer.site-footer{padding-top:32px;p
 @media(max-width:600px){.site-footer .footer-identity>.footer-logo{width:160px;margin-bottom:14px}}
 
 .footer-base{flex-wrap:wrap}.footer-legal-links{display:flex;flex-wrap:wrap;gap:12px 24px}.footer-base .footer-legal-links a{flex-shrink:1}
+.site-footer .footer-release{margin:0;color:var(--orange);font-size:11px;line-height:1.8}

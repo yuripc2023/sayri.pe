@@ -1,13 +1,18 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { solutions } from '../../data/solutions'
+import { sectorMascots } from '../../data/sectorMascots'
+import { armors } from '../../data/armors'
 import './solution-navigation.css'
+
+// Pending solutions without a portrait remain accessible in the catalogue.
+const navigableSolutions = solutions.filter(solution => Object.hasOwn(sectorMascots, solution.slug))
 
 export function SolutionNavigation({ slug }: { slug: string }) {
   const navigationRef = useRef<HTMLElement>(null)
   const navigate = useNavigate()
-  const index = solutions.findIndex(solution => solution.slug === slug)
-  useEffect(() => {
+  const index = navigableSolutions.findIndex(solution => solution.slug === slug)
+  useLayoutEffect(() => {
     const portrait = navigationRef.current?.closest('main')?.querySelector<HTMLElement>(
       '.commercial-portrait, .parking-portrait, .elections-portrait, .logistics-portrait, .solution-portrait'
     )
@@ -21,39 +26,109 @@ export function SolutionNavigation({ slug }: { slug: string }) {
     let animation: Animation | null = null
     let leaving = false
     portrait.classList.add('solution-swipe-surface')
+    // Decorative neighboring slides reuse the current portrait layout, with each
+    // sector's own image, emblem and label. React keeps ownership of the real slide.
+    const neighbors = [-1, 1].map(step => {
+      const solution = navigableSolutions[(index + step + navigableSolutions.length) % navigableSolutions.length]
+      const asset = sectorMascots[solution.slug]
+      const armor = armors.find(item => item.slug === solution.slug)
+      const slide = mascot.cloneNode(true) as HTMLElement
+      slide.classList.add('solution-swipe-neighbor')
+      slide.setAttribute('aria-hidden', 'true')
+      slide.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'))
+      const image = slide.querySelector('img')
+      if (image && asset) {
+        image.src = asset.src
+        void image.decode().catch(() => {})
+      }
+      if (armor && asset) {
+        slide.className = `sector-mascot mascot-${armor.form} solution-swipe-neighbor`
+        slide.style.setProperty('--mascot-color', armor.color)
+        slide.querySelector('path')?.setAttribute('d', armor.emblem)
+        const label = slide.querySelector('strong')
+        const personality = slide.querySelector('small')
+        if (label) label.textContent = armor.label
+        if (personality) personality.textContent = asset.personality
+      }
+      portrait.append(slide)
+      return { slide, step }
+    })
+    let neighborAnimations: Animation[] = []
+    let slideWidth = mascot.clientWidth
+    const measureSlides = () => {
+      slideWidth = mascot.clientWidth
+      const left = mascot.offsetLeft
+      const top = mascot.offsetTop
+      const height = mascot.clientHeight
+      for (const { slide, step } of neighbors) {
+        slide.style.left = `${left}px`
+        slide.style.top = `${top}px`
+        slide.style.width = `${slideWidth}px`
+        slide.style.height = `${height}px`
+        slide.style.transform = `translate3d(${step * slideWidth}px, 0, 0)`
+      }
+    }
+    const positionNeighbors = (x: number) => {
+      for (const { slide, step } of neighbors) {
+        slide.style.transform = `translate3d(${x + step * slideWidth}px, 0, 0)`
+        slide.style.visibility = x ? 'visible' : 'hidden'
+      }
+    }
+    measureSlides()
+    positionNeighbors(0)
     const clearVisual = () => {
       animation?.cancel()
       animation = null
+      neighborAnimations.forEach(item => item.cancel())
+      neighborAnimations = []
+      positionNeighbors(0)
       offset = 0
       leaving = false
       mascot.style.removeProperty('transform')
       mascot.style.removeProperty('will-change')
       portrait.classList.remove('solution-swipe-dragging')
     }
-    const reset = () => { gesture = null; clearVisual() }
+    const reset = () => { gesture = null; clearVisual(); measureSlides() }
     const settle = (destination?: string) => {
       gesture = null
       leaving = Boolean(destination)
       portrait.classList.remove('solution-swipe-dragging')
-      const target = destination ? Math.sign(offset) * (portrait.clientWidth + 40) : 0
+      const width = slideWidth
+      const target = destination ? Math.sign(offset) * width : 0
+      positionNeighbors(offset)
+      const options: KeyframeAnimationOptions = {
+        duration: reducedMotion.matches ? 0 : Math.max(100, 220 * Math.abs(target - offset) / width),
+        easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards',
+      }
+      neighborAnimations = neighbors.map(({ slide, step }) => slide.animate([
+        { transform: `translate3d(${offset + step * width}px, 0, 0)` },
+        { transform: `translate3d(${target + step * width}px, 0, 0)` },
+      ], options))
       animation = mascot.animate([
-        { transform: `translate3d(${offset}px, 0, 0)`, opacity: 1 },
-        { transform: `translate3d(${target}px, 0, 0)`, opacity: destination ? 0 : 1 },
-      ], { duration: reducedMotion.matches ? 0 : destination ? 180 : 220, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' })
+        { transform: `translate3d(${offset}px, 0, 0)` },
+        { transform: `translate3d(${target}px, 0, 0)` },
+      ], options)
       animation.onfinish = () => {
-        clearVisual()
+        // The neighboring slide is already centered. Replace the route without
+        // replaying an entrance or restoring the outgoing mascot for a frame.
         if (destination) navigate(destination)
+        else clearVisual()
       }
     }
     const onDown = (event: PointerEvent) => {
       if (leaving) return
       if (!mobile.matches || !event.isPrimary || event.button !== 0) { reset(); return }
       if ((event.target as Element).closest('a, button, input, select, textarea')) return
+      measureSlides()
       // A new drag may interrupt the return animation without jumping to the center.
       const currentOffset = new DOMMatrixReadOnly(getComputedStyle(mascot).transform).m41
       animation?.cancel()
       animation = null
+      neighborAnimations.forEach(item => item.cancel())
+      neighborAnimations = []
       offset = currentOffset
+      mascot.style.transform = `translate3d(${offset}px, 0, 0)`
+      positionNeighbors(offset)
       gesture = { id: event.pointerId, x: event.clientX, y: event.clientY }
       gesture.x -= offset
       mascot.style.willChange = 'transform'
@@ -67,8 +142,9 @@ export function SolutionNavigation({ slug }: { slug: string }) {
       // A vertical intent belongs to native page scrolling for the entire gesture.
       if (y > 12 && y > x) { settle(); return }
       if (x > 6 && x > y * 1.2) {
-        offset = Math.max(-portrait.clientWidth, Math.min(portrait.clientWidth, event.clientX - gesture.x))
+        offset = Math.max(-slideWidth, Math.min(slideWidth, event.clientX - gesture.x))
         mascot.style.transform = `translate3d(${offset}px, 0, 0)`
+        positionNeighbors(offset)
       }
     }
     const onUp = (event: PointerEvent) => {
@@ -76,8 +152,8 @@ export function SolutionNavigation({ slug }: { slug: string }) {
       const x = event.clientX - gesture.x
       const y = event.clientY - gesture.y
       if (!mobile.matches || Math.abs(x) < 60 || Math.abs(x) < Math.abs(y) * 1.5) { settle(); return }
-      offset = Math.max(-portrait.clientWidth, Math.min(portrait.clientWidth, x))
-      const destination = solutions[(index + (x < 0 ? 1 : -1) + solutions.length) % solutions.length]
+      offset = Math.max(-slideWidth, Math.min(slideWidth, x))
+      const destination = navigableSolutions[(index + (x < 0 ? 1 : -1) + navigableSolutions.length) % navigableSolutions.length]
       settle(`/soluciones/${destination.slug}`)
     }
     const onCancel = () => { if (gesture) settle() }
@@ -89,21 +165,26 @@ export function SolutionNavigation({ slug }: { slug: string }) {
     portrait.addEventListener('lostpointercapture', onCancel)
     portrait.addEventListener('dragstart', onDragStart)
     mobile.addEventListener('change', reset)
+    window.addEventListener('resize', reset)
+    reducedMotion.addEventListener('change', reset)
     return () => {
       portrait.removeEventListener('pointerdown', onDown)
       portrait.removeEventListener('pointermove', onMove)
       portrait.removeEventListener('pointerup', onUp)
       reset()
+      neighbors.forEach(({ slide }) => slide.remove())
       portrait.classList.remove('solution-swipe-surface')
       portrait.removeEventListener('pointercancel', onCancel)
       portrait.removeEventListener('lostpointercapture', onCancel)
       portrait.removeEventListener('dragstart', onDragStart)
       mobile.removeEventListener('change', reset)
+      window.removeEventListener('resize', reset)
+      reducedMotion.removeEventListener('change', reset)
     }
   }, [index, navigate])
   if (index < 0) return null
-  const previous = solutions[(index - 1 + solutions.length) % solutions.length]
-  const next = solutions[(index + 1) % solutions.length]
+  const previous = navigableSolutions[(index - 1 + navigableSolutions.length) % navigableSolutions.length]
+  const next = navigableSolutions[(index + 1) % navigableSolutions.length]
 
   return <nav ref={navigationRef} className="solution-navigation" aria-label="Explorar otros rubros">
     <Link to={`/soluciones/${previous.slug}`} rel="prev" aria-label={`Rubro anterior: ${previous.category}`}>

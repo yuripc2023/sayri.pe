@@ -1,10 +1,24 @@
 /* En celular, presentar la mascota antes del contenido de cada solución. */
+.solution-swipe-neighbor { display: none; }
 @media (max-width: 650px) {
   .solution-swipe-surface {
+    position: relative;
     overflow: clip;
     cursor: grab;
   }
   .solution-swipe-dragging { cursor: grabbing; }
+  .solution-swipe-surface > .solution-swipe-neighbor {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    visibility: hidden;
+    will-change: transform;
+  }
+  /* Keep the preview and the destination identical at the route handoff. */
+  .solution-swipe-surface > .sector-mascot { height: clamp(300px, 95vw, 400px); }
+  .solution-swipe-surface .mascot-image,
+  .solution-swipe-surface .mascot-float { animation: none; }
+  .solution-swipe-surface .mascot-module { bottom: 8%; }
   .commercial-hero > .commercial-portrait,
   .parking-hero > .parking-portrait,
   .elections-hero > .elections-portrait,
